@@ -1,16 +1,20 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { FlashList } from '@shopify/flash-list';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { SearchField } from 'heroui-native/search-field';
 import { Separator } from 'heroui-native/separator';
 import { TopBar } from '@/components/TopBar';
 import { ChatItem } from '@/components/chat/ChatItem';
 import { COLORS } from '@/constants/colors';
-import { CHATS, USERS } from '@/constants/dummy-data';
+import { CHATS, Chat, USERS } from '@/constants/dummy-data';
+import { useCollapsibleHeader } from '@/hooks/use-collapsible-header';
+
+const AnimatedFlashList = Animated.createAnimatedComponent(FlashList) as unknown as typeof FlashList;
 
 export default function ChatScreen() {
   const [query, setQuery] = useState('');
+  const { scrollHandler, headerAnimatedStyle, headerHeight } = useCollapsibleHeader();
 
   const filteredChats = CHATS.filter((chat) => {
     if (!query.trim()) return true;
@@ -20,34 +24,14 @@ export default function ChatScreen() {
     return nameMatch || msgMatch;
   });
 
+  const unreadCount = filteredChats.filter((c) => c.unread > 0).length;
+
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <TopBar title="Messages" />
-
-      {/* Search */}
-      <View style={styles.searchWrapper}>
-        <SearchField value={query} onChange={setQuery}>
-          <SearchField.Group>
-            <SearchField.SearchIcon />
-            <SearchField.Input placeholder="Search conversations..." />
-            <SearchField.ClearButton />
-          </SearchField.Group>
-        </SearchField>
-      </View>
-
-      {/* Unread count banner */}
-      {filteredChats.some((c) => c.unread > 0) && (
-        <View style={styles.unreadBanner}>
-          <Text style={styles.unreadBannerText}>
-            {filteredChats.filter((c) => c.unread > 0).length} unread conversations
-          </Text>
-        </View>
-      )}
-
-      <FlashList
+    <View style={styles.container}>
+      <AnimatedFlashList
         data={filteredChats}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item, index }) => (
+        keyExtractor={(item: Chat) => item.id}
+        renderItem={({ item, index }: { item: Chat; index: number }) => (
           <>
             <ChatItem chat={item} />
             {index < filteredChats.length - 1 && (
@@ -55,14 +39,38 @@ export default function ChatScreen() {
             )}
           </>
         )}
+        ListHeaderComponent={
+          <View>
+            <View style={styles.searchWrapper}>
+              <SearchField value={query} onChange={setQuery}>
+                <SearchField.Group>
+                  <SearchField.SearchIcon />
+                  <SearchField.Input placeholder="Search conversations..." />
+                  <SearchField.ClearButton />
+                </SearchField.Group>
+              </SearchField>
+            </View>
+            {unreadCount > 0 && (
+              <View style={styles.unreadBanner}>
+                <Text style={styles.unreadBannerText}>
+                  {unreadCount} unread conversations
+                </Text>
+              </View>
+            )}
+          </View>
+        }
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyText}>No conversations found</Text>
           </View>
         }
+        onScroll={scrollHandler}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingTop: headerHeight }}
         showsVerticalScrollIndicator={false}
       />
-    </SafeAreaView>
+      <TopBar title="Messages" animatedStyle={headerAnimatedStyle} />
+    </View>
   );
 }
 

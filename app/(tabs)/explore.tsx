@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated from 'react-native-reanimated';
 import { ListGroup } from 'heroui-native/list-group';
 import { Tabs as HeroTabs } from 'heroui-native/tabs';
 import { TopBar } from '@/components/TopBar';
@@ -10,6 +9,7 @@ import { GigListItem } from '@/components/explore/GigListItem';
 import { VideoPostCard } from '@/components/home/VideoPostCard';
 import { COLORS } from '@/constants/colors';
 import { GIG_CATEGORIES, GIGS, POSTS } from '@/constants/dummy-data';
+import { useCollapsibleHeader } from '@/hooks/use-collapsible-header';
 
 const videoPosts = POSTS.filter((p) => p.hasVideo);
 
@@ -17,6 +17,7 @@ export default function ExploreScreen() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [gigFilter, setGigFilter] = useState<'available' | 'requests'>('available');
   const [activeTab, setActiveTab] = useState('map');
+  const { scrollHandler, headerAnimatedStyle, headerHeight } = useCollapsibleHeader();
 
   const filteredGigs = GIGS.filter((g) => {
     const categoryMatch = !activeCategory || g.category === activeCategory;
@@ -25,10 +26,14 @@ export default function ExploreScreen() {
   });
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <TopBar title="Explore" />
-
-      <ScrollView showsVerticalScrollIndicator={false} stickyHeaderIndices={[1]}>
+    <View style={styles.container}>
+      <Animated.ScrollView
+        showsVerticalScrollIndicator={false}
+        stickyHeaderIndices={[1]}
+        onScroll={scrollHandler}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingTop: headerHeight }}
+      >
         {/* Map */}
         <View style={styles.mapSection}>
           <GigMapView />
@@ -141,8 +146,9 @@ export default function ExploreScreen() {
             </HeroTabs.Content>
           </HeroTabs>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </Animated.ScrollView>
+      <TopBar title="Explore" animatedStyle={headerAnimatedStyle} />
+    </View>
   );
 }
 

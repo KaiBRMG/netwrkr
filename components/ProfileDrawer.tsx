@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Dimensions, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -27,8 +28,28 @@ const MENU_ITEMS = [
 ];
 
 export function ProfileDrawer() {
-  const { isOpen, close } = useProfileDrawer();
+  const { isOpen, open, close } = useProfileDrawer();
   const insets = useSafeAreaInsets();
+
+  const edgeSwipeGesture = Gesture.Pan()
+    .activeOffsetX(12)
+    .failOffsetY([-12, 12])
+    .runOnJS(true)
+    .onEnd((e) => {
+      if (e.translationX > 40 || e.velocityX > 300) {
+        open();
+      }
+    });
+
+  const closeSwipeGesture = Gesture.Pan()
+    .activeOffsetX(-12)
+    .failOffsetY([-12, 12])
+    .runOnJS(true)
+    .onEnd((e) => {
+      if (e.translationX < -60 || e.velocityX < -300) {
+        close();
+      }
+    });
 
   const translateX = useSharedValue(-DRAWER_WIDTH);
   const backdropOpacity = useSharedValue(0);
@@ -57,6 +78,13 @@ export function ProfileDrawer() {
 
   return (
     <>
+      {/* Left edge detector for open swipe */}
+      {!isOpen && (
+        <GestureDetector gesture={edgeSwipeGesture}>
+          <View style={styles.edgeDetector} />
+        </GestureDetector>
+      )}
+
       {/* Backdrop */}
       <Animated.View
         style={[styles.backdrop, backdropStyle]}
@@ -66,6 +94,7 @@ export function ProfileDrawer() {
       </Animated.View>
 
       {/* Drawer */}
+      <GestureDetector gesture={closeSwipeGesture}>
       <Animated.View style={[styles.drawer, drawerStyle, { paddingTop: insets.top + 16 }]}>
         {/* Profile section */}
         <View style={styles.profileSection}>
@@ -152,6 +181,7 @@ export function ProfileDrawer() {
           <Text style={styles.version}>netwrkr v1.0.0</Text>
         </View>
       </Animated.View>
+      </GestureDetector>
     </>
   );
 }
@@ -161,6 +191,14 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     backgroundColor: 'rgba(0,0,0,0.6)',
     zIndex: 49,
+  },
+  edgeDetector: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    width: 20,
+    zIndex: 48,
   },
   drawer: {
     position: 'absolute',

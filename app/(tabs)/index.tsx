@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { RefreshControl, StyleSheet, View } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated from 'react-native-reanimated';
+import { FlashList, type FlashListRef } from '@shopify/flash-list';
+import { useNavigation } from 'expo-router';
 import { TopBar } from '@/components/TopBar';
 import { MomentsBar } from '@/components/home/MomentsBar';
 import { PostCard } from '@/components/home/PostCard';
@@ -9,6 +10,7 @@ import { GigCard } from '@/components/home/GigCard';
 import { VideoPostCard } from '@/components/home/VideoPostCard';
 import { COLORS } from '@/constants/colors';
 import { GIGS, POSTS } from '@/constants/dummy-data';
+import { useCollapsibleHeader } from '@/hooks/use-collapsible-header';
 
 type FeedItem =
   | { type: 'moments'; id: string }
@@ -47,8 +49,22 @@ function buildFeed(): FeedItem[] {
 
 const FEED = buildFeed();
 
+const AnimatedFlashList = Animated.createAnimatedComponent(FlashList) as unknown as typeof FlashList;
+
 export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
+  const { scrollHandler, headerAnimatedStyle, headerHeight } = useCollapsibleHeader();
+  const listRef = useRef<FlashListRef<FeedItem>>(null);
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('tabPress' as never, (() => {
+      if (navigation.isFocused()) {
+        listRef.current?.scrollToOffset({ offset: 0, animated: true });
+      }
+    }) as never);
+    return unsubscribe;
+  }, [navigation]);
 
   function handleRefresh() {
     setRefreshing(true);
@@ -56,12 +72,12 @@ export default function HomeScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <TopBar />
-      <FlashList
+    <View style={styles.container}>
+      <AnimatedFlashList
+        ref={listRef}
         data={FEED}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => {
+        keyExtractor={(item: FeedItem) => item.id}
+        renderItem={({ item }: { item: FeedItem }) => {
           if (item.type === 'moments') {
             return <MomentsBar />;
           }
@@ -79,18 +95,22 @@ export default function HomeScreen() {
           }
           return null;
         }}
+        onScroll={scrollHandler}
+        scrollEventThrottle={16}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
             onRefresh={handleRefresh}
             tintColor={COLORS.primary}
             colors={[COLORS.primary]}
+            progressViewOffset={headerHeight}
           />
         }
-        contentContainerStyle={styles.listContent}
+        contentContainerStyle={{ paddingTop: headerHeight, paddingBottom: 20 }}
         showsVerticalScrollIndicator={false}
       />
-    </SafeAreaView>
+      <TopBar animatedStyle={headerAnimatedStyle} />
+    </View>
   );
 }
 
@@ -98,8 +118,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
-  },
-  listContent: {
-    paddingBottom: 20,
   },
 });

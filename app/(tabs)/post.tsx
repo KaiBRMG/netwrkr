@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { Button } from 'heroui-native/button';
 import { Label } from 'heroui-native/label';
 import { Select } from 'heroui-native/select';
@@ -13,6 +13,7 @@ import { Image as ImageIcon, MapPin, Video } from 'lucide-react-native';
 import { TopBar } from '@/components/TopBar';
 import { COLORS } from '@/constants/colors';
 import { GIG_CATEGORIES } from '@/constants/dummy-data';
+import { useCollapsibleHeader } from '@/hooks/use-collapsible-header';
 
 type PostType = 'post' | 'gig' | 'request';
 
@@ -21,16 +22,17 @@ export default function PostScreen() {
   const [content, setContent] = useState('');
   const [gigTitle, setGigTitle] = useState('');
   const [gigPay, setGigPay] = useState('');
+  const { scrollHandler, headerAnimatedStyle, headerHeight } = useCollapsibleHeader();
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <TopBar title="Create" />
-
-      <ScrollView
+    <View style={styles.container}>
+      <Animated.ScrollView
         style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, { paddingTop: headerHeight + 8 }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        onScroll={scrollHandler}
+        scrollEventThrottle={16}
       >
         {/* Post type selector */}
         <HeroTabs
@@ -161,8 +163,9 @@ export default function PostScreen() {
             {postType === 'post' ? 'Publish Post' : postType === 'gig' ? 'Post Gig' : 'Post Request'}
           </Button.Label>
         </Button>
-      </ScrollView>
-    </SafeAreaView>
+      </Animated.ScrollView>
+      <TopBar title="Create" animatedStyle={headerAnimatedStyle} />
+    </View>
   );
 }
 

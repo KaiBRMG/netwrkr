@@ -1,9 +1,12 @@
 import { Tabs } from 'expo-router';
 import { Compass, Home, MessageCircle, PlusCircle } from 'lucide-react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HapticTab } from '@/components/haptic-tab';
 import { COLORS } from '@/constants/colors';
 
 export default function TabLayout() {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tabs
       screenOptions={{
@@ -15,8 +18,8 @@ export default function TabLayout() {
           backgroundColor: COLORS.tabBarBg,
           borderTopColor: COLORS.tabBarBorder,
           borderTopWidth: 1,
-          height: 60,
-          paddingBottom: 11,
+          height: 60 + insets.bottom,
+          paddingBottom: 11 + insets.bottom,
           paddingTop: 5,
         },
         tabBarLabelStyle: {
