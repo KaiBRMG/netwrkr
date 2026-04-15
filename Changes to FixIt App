@@ -1,0 +1,74 @@
+### Worker Mode
+
+The core of a unified UI is the Profile Toggle. You don't want to show "Job Requests" to a customer who just wants to learn how to fix a strap.
+
+The UI Solution: Place a "Switch to Worker Mode" toggle at the top of the Profile tab.
+
+The Transition: When toggled, the app’s primary accent color or theme can shift slightly (e.g., from a soft "Customer" lavender to a professional "Worker" teal) to provide immediate visual feedback of the mode change.
+
+In a unified app, the bottom navigation bar becomes dynamic based on the active role:
+Feature,Customer Mode Tabs,Worker Mode Tabs
+Tab 1,Home/Explore: Lessons & Services,Dashboard: Earnings & Stats
+Tab 2,My Repairs: Active status of bras,Job Board: Available requests
+Tab 3,Lekker Learn: Course library,Schedule: Calendar & Deadlines
+Tab 4,Inbox: Chat with workers,Inbox: Chat with customers
+Tab 5,Profile: Settings & Billing,Profile: Settings & Switching
+
+### Gamified Learning (Lekker Learn):
+
+Improvement: Convert educational content into a "Stories" or "Reels" format. Since it's a mobile app, users prefer vertical, short-form video content over long text-heavy pages.
+
+Progress Tracking: Use a circular progress ring on the home screen to show how much of a "Fix-it" course they have completed.
+
+
+## Layout
+Top bar: Profile + Search + Notifications
+
+# Search
+profiles, posts, gigs.
+
+# Profile
+Clicking on profile icon in top bar opens menu panel (from the left) with:
+- user profile picture (enlarged) + name & surname + bio + a button to view profile
+- app settings
+- Communities
+- Analytics
+- Wallet
+
+View profile (profile UI):
+- Profile details (picture, bio, name) + button to edit
+- Horizontal tab menu: About, Posts
+About:
+- Trust Index: curved slider (0-100) coloured red (low values near 0) - green (high values near 100) + category label (e.g. Highly Trusted) + star ratings beneath with a link to "See all reviews".
+- Completed gigs
+- Skills
+- Experience
+Posts:
+- All posts (text, images, videos, comments)
+- Filters for all posts, free videos, paid videos
+
+# Notifications
+Show requests on user's posted gig (high priority, unique identifier to convey urgency to respond, show at the top),
+Show responses to user's gig requests (high priority, unique identifier to convey urgency to respond, show at the top),
+other notifications such as system notifications, likes, comments, follows, subscriptions, etc.
+
+# Navigation Bar
+- Tab 1 (Home):
+General posts/videos (twitter format),
+Clicking on a video opens a tiktok-like format,
+Likes/Comments,
+Local gigs in between regular posts (with unique identifier)
+Moments (stories) at the top,
+- Tab 2 (Explore):
+Map with gigs (with filters for yard works, mechanic, electrician, plumber, tutoring, odd jobs),
+All gigs in list format (same filters),
+Include universal filter for available gigs, and gig requests.
+Video series,
+- Tab 3 (Post):
+Twitter-like UI,
+Choose between gig post and gig request, or regular post (text, images, videos),
+- Tab 4 (Chat)
+Each chat includes label for gig type (if applicable)
+
+
+

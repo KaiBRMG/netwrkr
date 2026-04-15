@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+@import 'uniwind';
+
+@import 'heroui-native/styles';
+
+@source './node_modules/heroui-native/lib';
+
+@theme {
+  --font-sans: 'GoogleSans', system-ui, sans-serif;
+  --font-normal: 'GoogleSans';
+  --font-medium: 'GoogleSans';
+  --font-semibold: 'GoogleSans';
+}
+
+@layer theme {
+  @variant dark {
+    /* Base */
+    --background: #0C3B2E;
+    --foreground: #FFFFFF;
+
+    /* Surfaces */
+    --surface: #0F4A3A;
+    --surface-foreground: #FFFFFF;
+    --surface-secondary: #134D3C;
+    --surface-secondary-foreground: #FFFFFF;
+    --surface-tertiary: #1A5C47;
+    --surface-tertiary-foreground: #FFFFFF;
+
+    /* Overlay */
+    --overlay: #134D3C;
+    --overlay-foreground: #FFFFFF;
+    --backdrop: oklch(0% 0 0 / 60%);
+
+    /* Muted text */
+    --muted: #A8C5B0;
+
+    /* Default (chips, buttons secondary) */
+    --default: #1E6B52;
+    --default-foreground: #FFFFFF;
+
+    /* Accent — golden yellow */
+    --accent: #FFBA00;
+    --accent-foreground: #0C3B2E;
+
+    /* Form fields */
+    --field-background: #134D3C;
+    --field-foreground: #FFFFFF;
+    --field-placeholder: #A8C5B0;
+    --field-border: #1E6B52;
+
+    /* Status */
+    --success: #6D9773;
+    --success-foreground: #FFFFFF;
+    --warning: #B46617;
+    --warning-foreground: #FFFFFF;
+    --danger: #EF4444;
+    --danger-foreground: #FFFFFF;
+
+    /* Separator / border */
+    --border: #1E6B52;
+    --separator: #1E6B52;
+    --focus: #FFBA00;
+    --link: #FFBA00;
+
+    /* Shadows */
+    --surface-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    --overlay-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    --field-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+
+  @variant light {
+    --background: #0C3B2E;
+    --foreground: #FFFFFF;
+    --surface: #0F4A3A;
+    --surface-foreground: #FFFFFF;
+    --surface-secondary: #134D3C;
+    --surface-secondary-foreground: #FFFFFF;
+    --surface-tertiary: #1A5C47;
+    --surface-tertiary-foreground: #FFFFFF;
+    --overlay: #134D3C;
+    --overlay-foreground: #FFFFFF;
+    --backdrop: oklch(0% 0 0 / 60%);
+    --muted: #A8C5B0;
+    --default: #1E6B52;
+    --default-foreground: #FFFFFF;
+    --accent: #FFBA00;
+    --accent-foreground: #0C3B2E;
+    --field-background: #134D3C;
+    --field-foreground: #FFFFFF;
+    --field-placeholder: #A8C5B0;
+    --field-border: #1E6B52;
+    --success: #6D9773;
+    --success-foreground: #FFFFFF;
+    --warning: #B46617;
+    --warning-foreground: #FFFFFF;
+    --danger: #EF4444;
+    --danger-foreground: #FFFFFF;
+    --border: #1E6B52;
+    --separator: #1E6B52;
+    --focus: #FFBA00;
+    --link: #FFBA00;
+    --surface-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    --overlay-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    --field-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+}
